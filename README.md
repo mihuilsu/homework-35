@@ -51,8 +51,8 @@ project-root/
 
 1. Clone the repository:
 ```bash
-git clone <github.com/mihuilsu/homework-35>
-cd <homework-35>
+git clone github.com/mihuilsu/homework-35
+cd homework-35
 ```
 
 2. Install dependencies:
