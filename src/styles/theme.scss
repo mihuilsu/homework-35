@@ -1,0 +1,146 @@
+// Theme SCSS Styles - demonstrating Sass/SCSS features
+
+// Variables
+$feature-bg: #f8f9fa;
+$feature-border: #dee2e6;
+$feature-hover: #e9ecef;
+$transition-speed: 0.3s;
+$demo-bg: #fff3cd;
+$demo-border: #ffc107;
+
+// Mixins
+@mixin transition($property: all) {
+  transition: $property $transition-speed ease;
+}
+
+@mixin card-shadow($intensity: 1) {
+  box-shadow: 0 #{$intensity * 2}px #{$intensity * 8}px rgba(0, 0, 0, 0.1);
+}
+
+@mixin hover-lift {
+  transform: translateY(-2px);
+  @include card-shadow(2);
+}
+
+// Features section
+.features {
+  margin-bottom: 2rem;
+
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+  }
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.feature-item {
+  background-color: $feature-bg;
+  border: 1px solid $feature-border;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  @include transition();
+  @include card-shadow(1);
+
+  &:hover {
+    background-color: $feature-hover;
+    @include hover-lift;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    transform: scale(1.02);
+
+    &:hover {
+      @include hover-lift;
+      transform: scale(1.02) translateY(-2px);
+    }
+  }
+
+  // Nested styles
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #3498db;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    @include transition(background-color);
+  }
+
+  &.active::before {
+    background-color: #fff;
+    animation: pulse 1.5s infinite;
+  }
+}
+
+// Keyframe animations
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+// Demo section
+.demo {
+  margin-top: 2rem;
+  
+  h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+.demo-box {
+  background-color: $demo-bg;
+  border: 2px solid $demo-border;
+  border-radius: 8px;
+  padding: 1.5rem;
+  @include card-shadow(1);
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #856404;
+
+    &:first-child {
+      font-weight: 700;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .features h2 {
+    font-size: 1.5rem;
+  }
+
+  .demo h3 {
+    font-size: 1.3rem;
+  }
+}
